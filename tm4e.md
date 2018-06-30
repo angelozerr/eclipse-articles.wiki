@@ -100,11 +100,11 @@ Now you can open your sh file with Generic Text Editor and you should see:
 
 ![Generic Editor](images/tm4e/GenericEditor.png)
 
-### Extension Point
-
 # TM4E - Language configuration
 
-For JSON:
+VSCode [Language configuration](https://code.visualstudio.com/docs/extensionAPI/extension-points#_contributeslanguages) gives the capability to configure matching bracket character pair, etc for a language. TM4E is able to consume this language configuration to bind it with a content type. Today it supports only `auto close` and on `enter` support.
+  
+Here a sample of language configuration for JSON:
 
 ```json
 {
@@ -127,6 +127,20 @@ For JSON:
 }
 ```
 
+To bind the JSON content type with the language configuration, you can use the following extension point:
+
+```xml
+<extension
+      point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+   <languageConfiguration
+         contentTypeId="content-type.of.json"
+         path="language-configurations/json.language-configuration.json">
+   </languageConfiguration>
+</extension>
+```
+
+Here 2 demos which show you the benefit with language configuration:
+
  * without language configuration:
  
 ![](images/tm4e/EditorWithoutLanguageConfiguration.gif)
@@ -134,7 +148,3 @@ For JSON:
  * with language configuration:
  
 ![](images/tm4e/EditorWithLanguageConfiguration.gif)
-
-
-
-
